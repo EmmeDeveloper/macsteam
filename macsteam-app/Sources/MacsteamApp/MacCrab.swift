@@ -135,6 +135,13 @@ enum MacCrab {
             killSteam()
         }
 
+        // A clean bundle would also wipe other tools, so only take our library out.
+        if !SteamInstaller.otherLibraries().isEmpty {
+            try SteamInstaller.removeOwnInjection()
+            progress?(L10n.text("macSteam has been removed"))
+            return
+        }
+
         try SteamBundleInstaller.downloadAndReplace(progress: progress)
 
         progress?(L10n.text("Clearing macSteam settings"))

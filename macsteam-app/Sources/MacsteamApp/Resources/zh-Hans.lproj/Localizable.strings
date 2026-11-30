@@ -203,3 +203,5 @@
 
 "Hide Steam Cloud errors" = "隐藏 Steam 云错误";
 "Hide error indicators and notifications; skip launch warnings. Cloud sync stays on. Restart Steam to apply." = "隐藏错误指示和通知，并跳过启动警告。云同步保持开启。重启 Steam 后生效。";
+"Another tool is also installed in Steam. Only macSteam will be removed; the other tool and the update block stay." = "Steam 中还安装了其他工具。只会移除 macSteam，其他工具和更新拦截保持不变。";
+"Quit and reopen Steam to see them in your library." = "退出并重新打开 Steam，即可在库中看到它们。";

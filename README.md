@@ -68,6 +68,16 @@ Unzip it. Move macSteam Config to Applications.
 
 Go to Install, hit Install, let macSteam deploy. You will get a TCC prompt to allow macSteam to modify other applications, allow it.
 
+### Adding a game
+
+1. In macSteam Config open **Import**, drop your `.lua` (or a zip with the `.lua` and manifests) and press **Import**.
+2. Quit Steam completely (Steam menu, Quit Steam) and open it again.
+3. The game is now in your Library. Select it and press **Install** as with any other game.
+
+If it shows 0 B, the `.lua` has no depot keys (see above). For bug reports use **Settings → Copy Diagnostics**.
+
+If another tool such as NotProton is installed in Steam, **Uninstall** removes only macSteam. **Repair** still replaces the whole Steam app, so reinstall the other tool afterwards.
+
 ## Building from source
 
 The dylib:

@@ -138,11 +138,29 @@ enum SteamInstaller {
     }
 
     private static func mergedInsertList() -> String {
-        let ours = Paths.steamAppInjectedDylib.path
-        let existing = insertedLibraries().filter {
-            $0 != ours && FileManager.default.fileExists(atPath: $0)
+        ([Paths.steamAppInjectedDylib.path] + otherLibraries()).joined(separator: ":")
+    }
+
+    // Libraries inserted by other tools (e.g. NotProton) that are still on disk.
+    static func otherLibraries() -> [String] {
+        foreign(insertedLibraries(), ours: Paths.steamAppInjectedDylib.path,
+                exists: FileManager.default.fileExists(atPath:))
+    }
+
+    static func foreign(_ inserted: [String], ours: String, exists: (String) -> Bool) -> [String] {
+        inserted.filter { $0 != ours && exists($0) }
+    }
+
+    // Removes only macSteam, keeping the bundle, the update block and other tools.
+    static func removeOwnInjection() throws {
+        try ensureModifiable()
+        Subprocess.killSteam()
+        try plistSet(":LSEnvironment:DYLD_INSERT_LIBRARIES", otherLibraries().joined(separator: ":"))
+        if FileManager.default.fileExists(atPath: Paths.steamAppInjectedDylib.path) {
+            try FileManager.default.removeItem(at: Paths.steamAppInjectedDylib)
         }
-        return ([ours] + existing).joined(separator: ":")
+        try adhocSign(Paths.steamApp)
+        registerBundle()
     }
 
     // MARK: - Shell primitives

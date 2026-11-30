@@ -240,7 +240,9 @@ final class InstallViewController: NSViewController {
     @objc private func doUninstall() {
         let alert = NSAlert()
         alert.messageText = L10n.text("Uninstall macSteam from Steam?")
-        alert.informativeText = L10n.text("This downloads a clean, Valve-signed Steam and replaces the installed one, removing macSteam completely. Takes a few minutes.")
+        alert.informativeText = SteamInstaller.otherLibraries().isEmpty
+            ? L10n.text("This downloads a clean, Valve-signed Steam and replaces the installed one, removing macSteam completely. Takes a few minutes.")
+            : L10n.text("Another tool is also installed in Steam. Only macSteam will be removed; the other tool and the update block stay.")
         alert.alertStyle = .warning
         alert.addButton(withTitle: L10n.text("Uninstall"))
         alert.addButton(withTitle: L10n.text("Cancel"))

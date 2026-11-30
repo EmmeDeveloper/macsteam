@@ -2,6 +2,13 @@
 
 All notable changes to this fork. Releases: https://github.com/EmmeDeveloper/macsteam/releases
 
+## 0.8.5
+
+- Load the signature file matching the running Steam build, falling back to the newest.
+- Resolver accepts `ADD x29, SP, #imm` prologues.
+- Uninstall keeps other tools injected into Steam, such as NotProton.
+- The import result says to restart Steam; README explains how to add a game.
+
 ## 0.8.4
 
 - HTTPS manifest request-code provider with strict HTTP and uint64 response validation (#9; upstream PR #3 by ElfariaKensington).

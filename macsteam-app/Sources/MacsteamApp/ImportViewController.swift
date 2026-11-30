@@ -257,6 +257,7 @@ final class ImportViewController: NSViewController {
         successDetail.font = Typography.body
         successDetail.textColor = Colors.secondaryText
         successDetail.alignment = .center
+        successDetail.maximumNumberOfLines = 0
 
         let importMore = makeButton(title: L10n.text("Import More"), target: self,
                                     action: #selector(successImportMore))
@@ -465,13 +466,9 @@ final class ImportViewController: NSViewController {
         let headline = L10n.count("Imported %ld games", games)
         successTitle.stringValue = headline
         successTitle.setAccessibilityLabel(headline)
-        if dlc > 0 {
-            successDetail.stringValue = L10n.format("%1$@ DLC added", dlc)
-            successDetail.isHidden = false
-        } else {
-            successDetail.stringValue = ""
-            successDetail.isHidden = true
-        }
+        let restart = L10n.text("Quit and reopen Steam to see them in your library.")
+        successDetail.stringValue = dlc > 0 ? L10n.format("%1$@ DLC added", dlc) + "\n" + restart : restart
+        successDetail.isHidden = false
         setStatus("", tint: .secondaryLabelColor)
         setState(.success)
         announce(dlc > 0 ? L10n.format("%1$@, %2$@ DLC added", headline, dlc) : headline)

@@ -33,3 +33,12 @@ final class ConfigSettingsTests: XCTestCase {
         XCTAssertEqual(store.config.apps, [100])
     }
 }
+
+final class SteamInstallerTests: XCTestCase {
+    func testForeignLibrariesSkipOursAndMissingFiles() {
+        let other = "/x/notproton.dylib"
+        XCTAssertEqual(SteamInstaller.foreign(["/x/macsteam.dylib", other, "/gone.dylib"],
+                                              ours: "/x/macsteam.dylib") { $0 != "/gone.dylib" }, [other])
+        XCTAssertEqual(SteamInstaller.foreign(["/x/macsteam.dylib"], ours: "/x/macsteam.dylib") { _ in true }, [])
+    }
+}

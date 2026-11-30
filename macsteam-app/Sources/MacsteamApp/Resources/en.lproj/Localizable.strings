@@ -203,3 +203,5 @@
 
 "Hide Steam Cloud errors" = "Hide Steam Cloud errors";
 "Hide error indicators and notifications; skip launch warnings. Cloud sync stays on. Restart Steam to apply." = "Hide error indicators and notifications; skip launch warnings. Cloud sync stays on. Restart Steam to apply.";
+"Another tool is also installed in Steam. Only macSteam will be removed; the other tool and the update block stay." = "Another tool is also installed in Steam. Only macSteam will be removed; the other tool and the update block stay.";
+"Quit and reopen Steam to see them in your library." = "Quit and reopen Steam to see them in your library.";
