@@ -1,0 +1,18 @@
+name: Watch Steam and upstream
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 7 * * *"
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - run: ./scripts/check_updates.sh
+        env:
+          GH_TOKEN: ${{ github.token }}

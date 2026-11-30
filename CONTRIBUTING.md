@@ -13,6 +13,14 @@ bash make_app.sh             # the config app
 
 CI (`.github/workflows/app.yml`) runs the same steps on `macos-15`.
 
+## Periodic checks
+
+The **Watch Steam and upstream** workflow runs daily and opens an issue when Valve's stable or beta
+client has no signature file, or when upstream has a release, issue or PR from the last 7 days.
+Closing the issue acknowledges it. Try it locally with `DRY_RUN=1 scripts/check_updates.sh`.
+GitHub disables scheduled workflows in a public repository after 60 days without activity;
+re-enable it from the Actions tab.
+
 ## Supporting a new Steam build
 
 macSteam pins the Steam client to one build (`MacCrab.supportedVersion` in
